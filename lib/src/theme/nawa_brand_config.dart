@@ -157,4 +157,16 @@ class NawaBrandConfig {
     this.borderRadius = 12.0,
     this.useMaterial3 = true,
   }) : darkColors = darkColors ?? lightColors;
+
+  /// Default Nawa brand configuration.
+  factory NawaBrandConfig.nawa() => NawaBrandConfig(
+        lightColors: NawaBrandColors.light(
+          primary: const Color(0xFF146847),
+          secondary: const Color(0xFF4CAF85),
+        ),
+        darkColors: NawaBrandColors.dark(
+          primary: const Color(0xFF2ECC71),
+          secondary: const Color(0xFF4CAF85),
+        ),
+      );
 }

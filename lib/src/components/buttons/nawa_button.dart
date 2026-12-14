@@ -4,32 +4,99 @@ import '../../tokens/nawa_spacing.dart';
 
 enum NawaButtonVariant { primary, secondary, outline, ghost, danger }
 
-/// A versatile, theme-aware button for Nawa apps.
+enum NawaSize {
+  sm(36.0),
+  md(48.0),
+  lg(56.0);
+
+  final double height;
+  const NawaSize(this.height);
+}
+
+/// A versatile, theme-aware button for Nawa apps with strict size & variant presets.
 class NawaButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final NawaButtonVariant variant;
+  final NawaSize size;
   final IconData? icon;
   final bool isLoading;
   final bool isExpanded;
-  final double height;
+  final double? height;
 
   const NawaButton({
     super.key,
     required this.label,
     this.onPressed,
     this.variant = NawaButtonVariant.primary,
+    this.size = NawaSize.md,
     this.icon,
     this.isLoading = false,
     this.isExpanded = false,
-    this.height = 48.0,
+    this.height,
   });
+
+  const NawaButton.primary({
+    super.key,
+    required this.label,
+    this.onPressed,
+    this.size = NawaSize.md,
+    this.icon,
+    this.isLoading = false,
+    this.isExpanded = false,
+    this.height,
+  }) : variant = NawaButtonVariant.primary;
+
+  const NawaButton.secondary({
+    super.key,
+    required this.label,
+    this.onPressed,
+    this.size = NawaSize.md,
+    this.icon,
+    this.isLoading = false,
+    this.isExpanded = false,
+    this.height,
+  }) : variant = NawaButtonVariant.secondary;
+
+  const NawaButton.outline({
+    super.key,
+    required this.label,
+    this.onPressed,
+    this.size = NawaSize.md,
+    this.icon,
+    this.isLoading = false,
+    this.isExpanded = false,
+    this.height,
+  }) : variant = NawaButtonVariant.outline;
+
+  const NawaButton.ghost({
+    super.key,
+    required this.label,
+    this.onPressed,
+    this.size = NawaSize.md,
+    this.icon,
+    this.isLoading = false,
+    this.isExpanded = false,
+    this.height,
+  }) : variant = NawaButtonVariant.ghost;
+
+  const NawaButton.danger({
+    super.key,
+    required this.label,
+    this.onPressed,
+    this.size = NawaSize.md,
+    this.icon,
+    this.isLoading = false,
+    this.isExpanded = false,
+    this.height,
+  }) : variant = NawaButtonVariant.danger;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.nawaColors;
     final radius = BorderRadius.circular(context.nawa.borderRadius);
     final effectiveOnPressed = isLoading ? null : onPressed;
+    final effectiveHeight = height ?? size.height;
 
     Color bgColor;
     Color fgColor;
@@ -81,8 +148,8 @@ class NawaButton extends StatelessWidget {
             ],
           );
 
-    final button = SizedBox(
-      height: height,
+    return SizedBox(
+      height: effectiveHeight,
       width: isExpanded ? double.infinity : null,
       child: Material(
         color: effectiveOnPressed == null
@@ -102,7 +169,5 @@ class NawaButton extends StatelessWidget {
         ),
       ),
     );
-
-    return button;
   }
 }

@@ -8,11 +8,15 @@ import 'nawa_theme_extension.dart';
 class NawaTheme {
   const NawaTheme._();
 
-  static ThemeData light(NawaBrandConfig config) =>
-      _build(config, config.lightColors, Brightness.light);
+  static ThemeData light({NawaBrandConfig? brand}) {
+    final config = brand ?? NawaBrandConfig.nawa();
+    return _build(config, config.lightColors, Brightness.light);
+  }
 
-  static ThemeData dark(NawaBrandConfig config) =>
-      _build(config, config.darkColors, Brightness.dark);
+  static ThemeData dark({NawaBrandConfig? brand}) {
+    final config = brand ?? NawaBrandConfig.nawa();
+    return _build(config, config.darkColors, Brightness.dark);
+  }
 
   static ThemeData _build(
     NawaBrandConfig config,
