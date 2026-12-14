@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme/nawa_theme_extension.dart';
-import '../tokens/nawa_spacing.dart';
+import '../../theme/nawa_theme_extension.dart';
+import '../../tokens/nawa_spacing.dart';
 
 /// A clean, theme-aware surface container for grouping content.
 class NawaCard extends StatelessWidget {

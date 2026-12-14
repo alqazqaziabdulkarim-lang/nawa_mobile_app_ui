@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme/nawa_theme_extension.dart';
-import '../tokens/nawa_spacing.dart';
-import 'nawa_button.dart';
+import '../../theme/nawa_theme_extension.dart';
+import '../../tokens/nawa_spacing.dart';
+import '../buttons/nawa_button.dart';
 
 /// A standardized empty state view with optional action button.
 class NawaEmptyState extends StatelessWidget {

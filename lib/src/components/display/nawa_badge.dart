@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme/nawa_theme_extension.dart';
-import '../tokens/nawa_radius.dart';
-import '../tokens/nawa_spacing.dart';
+import '../../theme/nawa_theme_extension.dart';
+import '../../tokens/nawa_radius.dart';
+import '../../tokens/nawa_spacing.dart';
 
 enum NawaBadgeTone { neutral, primary, success, warning, error, info }
 

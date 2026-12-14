@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme/nawa_theme_extension.dart';
-import '../tokens/nawa_spacing.dart';
+import '../../theme/nawa_theme_extension.dart';
+import '../../tokens/nawa_spacing.dart';
 
 /// A theme-aware text input field with optional label and icons.
 class NawaTextField extends StatelessWidget {
