@@ -11,9 +11,13 @@ A strict, themeable Flutter Design System and UI component library built on the 
 
 ## Screenshots
 
-| Light Mode | Dark Mode |
-| :---: | :---: |
-| <!-- Add Light Mode screenshot from example/ here --> *Light Mode Preview* | <!-- Add Dark Mode screenshot from example/ here --> *Dark Mode Preview* |
+| Buttons (RTL · Custom Brand) | Inputs & Feedback (RTL) | Layout & Display (RTL) |
+| :---: | :---: | :---: |
+| <img src="doc/screenshots/buttons_rtl_custom_brand.png" width="260" alt="NawaButton variants and sizes in RTL with custom brand colors" /> | <img src="doc/screenshots/inputs_rtl_light.png" width="260" alt="NawaTextField and feedback buttons in RTL" /> | <img src="doc/screenshots/layout_display_rtl_light.png" width="260" alt="NawaBadge, NawaLoading, and NawaEmptyState in RTL" /> |
+
+| Buttons (LTR · Default Brand) | Layout & Display (LTR) | BottomSheet (LTR) |
+| :---: | :---: | :---: |
+| <img src="doc/screenshots/buttons_ltr_light.png" width="260" alt="NawaButton variants and sizes in LTR with default Nawa brand" /> | <img src="doc/screenshots/layout_display_ltr_light.png" width="260" alt="NawaBadge, NawaLoading, and NawaEmptyState in LTR" /> | <img src="doc/screenshots/bottom_sheet_ltr_light.png" width="260" alt="NawaBottomSheet with NawaTextField and NawaButton" /> |
 
 ---
 
