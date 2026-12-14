@@ -148,26 +148,31 @@ class NawaButton extends StatelessWidget {
             ],
           );
 
-    return SizedBox(
-      height: effectiveHeight,
-      width: isExpanded ? double.infinity : null,
-      child: Material(
-        color: effectiveOnPressed == null
-            ? bgColor.withValues(alpha: 0.5)
-            : bgColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: side ?? BorderSide.none,
-        ),
-        child: InkWell(
-          onTap: effectiveOnPressed,
-          borderRadius: radius,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: NawaSpacing.xl),
-            child: Center(child: child),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final shouldExpand = isExpanded && constraints.hasBoundedWidth;
+        return SizedBox(
+          height: effectiveHeight,
+          width: shouldExpand ? double.infinity : null,
+          child: Material(
+            color: effectiveOnPressed == null
+                ? bgColor.withValues(alpha: 0.5)
+                : bgColor,
+            shape: RoundedRectangleBorder(
+              borderRadius: radius,
+              side: side ?? BorderSide.none,
+            ),
+            child: InkWell(
+              onTap: effectiveOnPressed,
+              borderRadius: radius,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: NawaSpacing.xl),
+                child: Center(child: child),
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }
